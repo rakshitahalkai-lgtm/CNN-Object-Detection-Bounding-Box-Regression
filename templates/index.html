@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CNN Object Detection</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <h1>CNN Object Detection</h1>
+    <p class="subtitle">Classification + Bounding Box Regression</p>
+    <section class="panel">
+      <h2>Upload an image</h2>
+      <p>Try one of the generated shape images in <code>data/images</code>.</p>
+      <form method="post" enctype="multipart/form-data">
+        <input type="file" name="image" accept="image/*" required>
+        <button type="submit">Detect object</button>
+      </form>
+    </section>
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+    {% if prediction %}
+    <section class="panel">
+      <h2>Detection result</h2>
+      <p><strong>Predicted class:</strong> {{ prediction }}</p>
+      <p><strong>Model confidence:</strong> {{ confidence }}</p>
+      <p><strong>Predicted box (normalized):</strong> {{ box_text }}</p>
+      <img class="result" src="data:image/png;base64,{{ result_image }}" alt="Image with predicted bounding box">
+    </section>
+    {% endif %}
+    <footer>Educational demonstration — one object per image; trained on generated geometric shapes.</footer>
+  </main>
+</body>
+</html>
